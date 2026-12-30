@@ -1,171 +1,24 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#FF1493">
-<title>eFootball Lite</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #000020; color: #fff; font-family: system-ui, sans-serif; padding: 16px; max-width: 560px; margin: auto; }
-  h1 { color: #FF1493; margin-bottom: 12px; }
-  h2 { font-size: 1rem; margin-bottom: 10px; }
-  nav { display: flex; gap: 8px; margin-bottom: 12px; }
-  button, input, select { font: inherit; border-radius: 8px; border: 1px solid #33335c; background: #14143a; color: #fff; padding: 10px; }
-  button { cursor: pointer; }
-  nav button { flex: 1; }
-  .active, .primary { background: #FF1493; border-color: #FF1493; }
-  section { background: #0b0b2e; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
-  .hidden { display: none; }
-  form { display: flex; gap: 8px; flex-wrap: wrap; }
-  input, select { flex: 1; min-width: 0; }
-  input[type=number] { max-width: 70px; }
-  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
-  th, td { padding: 8px 4px; text-align: center; border-bottom: 1px solid #22224a; }
-  td:nth-child(2), th:nth-child(2) { text-align: left; }
-  li { list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #22224a; }
-  li button { padding: 4px 10px; }
-  .empty { color: #9a9ac0; padding: 8px 0; }
-</style>
-</head>
-<body>
-<h1>eFootball Lite</h1>
-<nav>
-  <button data-tab="table" class="active">Table</button>
-  <button data-tab="results">Results</button>
-  <button data-tab="teams">Teams</button>
-</nav>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>eChampions</title>
 
-<section id="table">
-  <h2>League table</h2>
-  <table>
-    <thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead>
-    <tbody id="rows"></tbody>
-  </table>
-</section>
+    <!-- PWA -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#C81218" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="eChampions" />
 
-<section id="results" class="hidden">
-  <h2>Add result</h2>
-  <form id="resultForm">
-    <select id="home" aria-label="Home team" required></select>
-    <input id="hg" type="number" min="0" aria-label="Home goals" placeholder="0" required>
-    <select id="away" aria-label="Away team" required></select>
-    <input id="ag" type="number" min="0" aria-label="Away goals" placeholder="0" required>
-    <button class="primary">Save result</button>
-  </form>
-  <ul id="matchList"></ul>
-</section>
-
-<section id="teams" class="hidden">
-  <h2>Teams</h2>
-  <form id="teamForm">
-    <input id="teamName" placeholder="Team name" maxlength="30" required>
-    <button class="primary">Add</button>
-  </form>
-  <ul id="teamList"></ul>
-</section>
-
-<script>
-const KEY = "efootballLite";
-const $ = id => document.getElementById(id);
-let data = { teams: [], matches: [] };
-try { data = JSON.parse(localStorage.getItem(KEY)) || data; } catch {}
-
-function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
-  render();
-}
-
-function el(tag, text) {
-  const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
-
-function item(text, onRemove) {
-  const li = el("li");
-  const btn = el("button", "✕");
-  btn.setAttribute("aria-label", "Remove " + text);
-  btn.onclick = onRemove;
-  li.append(el("span", text), btn);
-  return li;
-}
-
-function standings() {
-  const t = {};
-  data.teams.forEach(n => t[n] = { n, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 });
-  data.matches.forEach(m => {
-    [[m.home, m.hg, m.ag], [m.away, m.ag, m.hg]].forEach(([name, f, a]) => {
-      const r = t[name];
-      r.p++; r.gf += f; r.ga += a;
-      if (f > a) { r.w++; r.pts += 3; }
-      else if (f === a) { r.d++; r.pts++; }
-      else r.l++;
-    });
-  });
-  return Object.values(t).sort((a, b) =>
-    b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga) || b.gf - a.gf || a.n.localeCompare(b.n));
-}
-
-function render() {
-  $("rows").replaceChildren(...standings().map((r, i) => {
-    const tr = el("tr");
-    [i + 1, r.n, r.p, r.w, r.d, r.l, r.gf - r.ga, r.pts].forEach(v => tr.append(el("td", v)));
-    return tr;
-  }));
-  if (!data.teams.length) {
-    const td = el("td", "Add teams to start your league.");
-    td.colSpan = 8; td.className = "empty";
-    const tr = el("tr"); tr.append(td); $("rows").append(tr);
-  }
-
-  for (const id of ["home", "away"]) {
-    const current = $(id).value;
-    $(id).replaceChildren(new Option(id === "home" ? "Home team" : "Away team", ""),
-      ...data.teams.map(n => new Option(n, n)));
-    $(id).value = data.teams.includes(current) ? current : "";
-  }
-
-  $("teamList").replaceChildren(...data.teams.map(name => item(name, () => {
-    if (!confirm("Remove " + name + " and its results?")) return;
-    data.teams = data.teams.filter(n => n !== name);
-    data.matches = data.matches.filter(m => m.home !== name && m.away !== name);
-    save();
-  })));
-
-  $("matchList").replaceChildren(...data.matches.map((m, i) =>
-    item(`${m.home} ${m.hg} – ${m.ag} ${m.away}`, () => {
-      if (!confirm("Delete this result?")) return;
-      data.matches.splice(i, 1);
-      save();
-    })).reverse());
-}
-
-$("teamForm").onsubmit = e => {
-  e.preventDefault();
-  const name = $("teamName").value.trim();
-  if (!name) return;
-  if (data.teams.some(n => n.toLowerCase() === name.toLowerCase())) return alert("That team already exists.");
-  data.teams.push(name);
-  e.target.reset();
-  save();
-};
-
-$("resultForm").onsubmit = e => {
-  e.preventDefault();
-  const home = $("home").value, away = $("away").value;
-  if (home === away) return alert("Pick two different teams.");
-  data.matches.push({ home, away, hg: Number($("hg").value), ag: Number($("ag").value) });
-  e.target.reset();
-  save();
-};
-
-document.querySelectorAll("nav button").forEach(btn => btn.onclick = () => {
-  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b === btn));
-  document.querySelectorAll("section").forEach(s => s.classList.toggle("hidden", s.id !== btn.dataset.tab));
-});
-
-render();
-</script>
-</body>
+    <meta name="description" content="eChampions: conference leagues, World Cup and Champions League." />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
