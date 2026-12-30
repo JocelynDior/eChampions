@@ -1,0 +1,41 @@
+/* One source of colour. Follows the phone by default;
+   Settings can force it with data-theme="light" or "dark" on <html>. */
+:root {
+  --bg: #FFF7F7;
+  --card: #FFFFFF;
+  --line: #F0CCCF;
+  --text: #B30F15;
+  --accent: #C81218;
+  --on-accent: #FFFFFF;
+  --win: #22c55e;
+  --loss: #ef4444;
+  --draw: #6b7280;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10070A;
+    --card: #1D0D11;
+    --line: #4A1C22;
+    --text: #FFFFFF;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #10070A;
+  --card: #1D0D11;
+  --line: #4A1C22;
+  --text: #FFFFFF;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
