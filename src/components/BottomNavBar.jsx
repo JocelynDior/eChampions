@@ -1,5 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAdmin } from "../context/AdminContext";
+import Modal from "./Modal";
+import CreatePostModal from "../modals/CreatePostModal";
+import CreateCaptionModal from "../modals/CreateCaptionModal";
 
 function HomeIcon({ active }) {
   const c = "currentColor";
@@ -40,21 +44,28 @@ function SettingsIcon({ active }) {
 
 export default function BottomNavBar() {
   const navigate = useNavigate();
-  const [create, setCreate] = useState(false);
+  const { isAdmin, manager } = useAdmin();
+  const canPost = isAdmin || !!manager;
+  const [picker, setPicker] = useState(false);
+  const [modal, setModal] = useState(null);
+  const open = type => { setPicker(false); setModal(type); };
+  const close = () => setModal(null);
 
   return (
     <>
-      {create && (
-        <div className="overlay dim" onClick={() => setCreate(false)}>
+      {picker && (
+        <div className="overlay dim" onClick={() => setPicker(false)}>
           <div className="stack" style={{ marginBottom: 80 }}>
-            <button className="row" disabled>Create Post (Phase 5)</button>
-            <button className="row" disabled>Create Caption (Phase 5)</button>
+            <button className="row" onClick={() => open("post")}>Create Post</button>
+            <button className="row" onClick={() => open("caption")}>Create Caption</button>
           </div>
         </div>
       )}
+      <Modal active={modal === "post"} onClose={close}><CreatePostModal onClose={close} /></Modal>
+      <Modal active={modal === "caption"} onClose={close}><CreateCaptionModal onClose={close} /></Modal>
       <div className="bottom">
         <button onClick={() => navigate("/settings")}><SettingsIcon />Settings</button>
-        <button className="plus" onClick={() => setCreate(c => !c)} aria-label="Create"><PlusIcon /></button>
+        <button className="plus" disabled={!canPost} style={{ opacity: canPost ? 1 : 0.5 }} onClick={() => setPicker(p => !p)} aria-label="Create"><PlusIcon /></button>
         <button onClick={() => navigate("/")}><HomeIcon />Home</button>
       </div>
     </>

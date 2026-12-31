@@ -5,14 +5,13 @@ import SideMenu from "./SideMenu";
 
 const LEAGUE_PAGES = /-conference$|^\/world-cup$|^\/champions-league$|^\/finalissima$|^\/uefa-super-cup$/;
 const LEAGUE_TOOLS = ["Results History", "Pending Results", "Add Team", "Edit Team Icon", "Add Player Icon", "League Settings"];
-const HOME_TOOLS = ["Add Headline", "Add Countdown", "Background Video"];
 
 export default function Navbar() {
   const { isAdmin } = useAdmin();
   const { pathname } = useLocation();
   const [menu, setMenu] = useState(false);
   const [tools, setTools] = useState(false);
-  const list = pathname === "/" ? HOME_TOOLS : LEAGUE_PAGES.test(pathname) ? LEAGUE_TOOLS : null;
+  const list = LEAGUE_PAGES.test(pathname) ? LEAGUE_TOOLS : null;
 
   return (
     <>

@@ -11,6 +11,7 @@ import ManagerViewBadge from "./components/ManagerViewBadge";
 import MaintenanceScreen from "./components/MaintenanceScreen";
 import Navbar from "./components/Navbar";
 import BottomNavBar from "./components/BottomNavBar";
+import FeedPage from "./pages/FeedPage";
 import CreateAccountPage from "./pages/CreateAccountPage";
 
 // Temporary page until each route gets its real one in later phases.
@@ -24,7 +25,6 @@ function Placeholder({ title }) {
 }
 
 const PAGES = {
-  "/": "Home",
   "/north-conference": "North Conference",
   "/south-conference": "South Conference",
   "/east-conference": "East Conference",
@@ -66,6 +66,7 @@ function AppInner() {
       <ManagerViewBadge />
       {isPageShutDown(pathname) ? <MaintenanceScreen variant="page" /> : (
         <Routes>
+          <Route path="/" element={<FeedPage />} />
           <Route path="/create-account" element={<CreateAccountPage />} />
           {Object.entries(PAGES).map(([path, title]) => (
             <Route key={path} path={path} element={<Placeholder title={title} />} />
