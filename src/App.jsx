@@ -20,6 +20,8 @@ import WorldCupPage from "./pages/WorldCupPage";
 import ChampionsLeaguePage from "./pages/ChampionsLeaguePage";
 import FinalissimaPage from "./pages/FinalissimaPage";
 import UefaSuperCupPage from "./pages/UefaSuperCupPage";
+import CalendarPage from "./pages/CalendarPage";
+import AdminCalendarPage from "./pages/AdminCalendarPage";
 import CreateAccountPage from "./pages/CreateAccountPage";
 
 // Temporary page until each route gets its real one in later phases.
@@ -35,8 +37,6 @@ function Placeholder({ title }) {
 const PAGES = {
   "/manager-profile": "Profile",
   "/admin-profile": "Admin Profile",
-  "/calendar": "Calendar",
-  "/admin-calendar": "Admin Calendar",
   "/manager-rankings": "Rankings",
   "/eawards": "eAwards",
   "/settings": "Settings",
@@ -53,7 +53,7 @@ function AppInner() {
     return (
       <>
         <AutoRefresher />
-        {pathname === "/calendar" ? <Placeholder title="Calendar" /> : <MaintenanceScreen />}
+        {pathname === "/calendar" ? <CalendarPage /> : <MaintenanceScreen />}
       </>
     );
   }
@@ -75,6 +75,8 @@ function AppInner() {
           <Route path="/champions-league" element={<ChampionsLeaguePage />} />
           <Route path="/finalissima" element={<FinalissimaPage />} />
           <Route path="/uefa-super-cup" element={<UefaSuperCupPage />} />
+          <Route path="/calendar" element={<CalendarPage />} />
+          <Route path="/admin-calendar" element={<AdminCalendarPage />} />
           <Route path="/create-account" element={<CreateAccountPage />} />
           {Object.entries(PAGES).map(([path, title]) => (
             <Route key={path} path={path} element={<Placeholder title={title} />} />
