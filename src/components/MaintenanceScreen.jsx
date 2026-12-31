@@ -9,11 +9,13 @@ export default function MaintenanceScreen({ variant }) {
   const { loginAdmin } = useAdmin();
   const navigate = useNavigate();
   const [asking, setAsking] = useState(false);
+  const [email, setEmail] = useState("");
   const [key, setKey] = useState("");
   const [error, setError] = useState("");
 
-  function unlock() {
-    if (!loginAdmin(key)) setError("Invalid admin key.");
+  async function unlock() {
+    const result = await loginAdmin(email.trim(), key);
+    if (!result.success) setError(result.error);
   }
 
   return (
@@ -27,7 +29,9 @@ export default function MaintenanceScreen({ variant }) {
         <button style={{ ...button, background: "transparent", color: "var(--text)" }} onClick={() => setAsking(true)}>Admin</button>
       ) : (
         <>
-          <input type="password" value={key} onChange={e => setKey(e.target.value)} onKeyDown={e => e.key === "Enter" && unlock()} placeholder="Admin key"
+          <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Admin email"
+            style={{ padding: 12, borderRadius: 12, border: "1px solid var(--line)", background: "var(--card)", color: "var(--text)", fontSize: "1rem" }} />
+          <input type="password" value={key} onChange={e => setKey(e.target.value)} onKeyDown={e => e.key === "Enter" && unlock()} placeholder="Password"
             style={{ padding: 12, borderRadius: 12, border: "1px solid var(--line)", background: "var(--card)", color: "var(--text)", fontSize: "1rem" }} />
           {error && <div role="alert">{error}</div>}
           <button style={button} onClick={unlock}>Unlock</button>

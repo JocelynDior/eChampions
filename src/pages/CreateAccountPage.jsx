@@ -180,7 +180,7 @@ function ManagerLogin({ onSwitch }) {
 
 function AdminLogin({ onSwitch }) {
   const { loginAdmin } = useAdmin();
-  const [form, setForm] = useState({ key: "", email: "", username: "" });
+  const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -189,18 +189,12 @@ function AdminLogin({ onSwitch }) {
 
   async function handleSubmit() {
     setError("");
-    if (!form.key.trim()) return setError("Admin key is required.");
-    if (!form.email.trim()) return setError("Email is required.");
-    if (!form.username.trim()) return setError("Username is required.");
+    if (!form.email.trim() || !form.password) return setError("Email and password are required.");
     setLoading(true);
-    const success = loginAdmin(form.key);
+    const result = await loginAdmin(form.email.trim(), form.password);
     setLoading(false);
-    if (success) {
-      localStorage.setItem("careerAdminProfile", JSON.stringify({ email: form.email.trim(), username: form.username.trim() }));
-      navigate("/admin-profile");
-    } else {
-      setError("Invalid admin key.");
-    }
+    if (result.success) navigate("/admin-profile");
+    else setError(result.error);
   }
 
   return (
@@ -211,18 +205,13 @@ function AdminLogin({ onSwitch }) {
         <p style={{ color: "var(--text)", fontSize: "0.95rem" }}>Restricted — admin credentials required</p>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-        <div><label style={labelStyle}>Admin Key</label>
-          <input type="password" value={form.key} onChange={e => set("key", e.target.value)} placeholder="Enter admin key" style={inputStyle}
-            onFocus={e => { e.target.style.borderColor = "var(--accent)"; e.target.style.boxShadow = "0 0 0 3px var(--line)"; }}
-            onBlur={e => { e.target.style.borderColor = "var(--line)"; e.target.style.boxShadow = "none"; }} />
-        </div>
         <div><label style={labelStyle}>Email</label>
           <input type="email" value={form.email} onChange={e => set("email", e.target.value)} placeholder="admin@email.com" style={inputStyle}
             onFocus={e => { e.target.style.borderColor = "var(--accent)"; e.target.style.boxShadow = "0 0 0 3px var(--line)"; }}
             onBlur={e => { e.target.style.borderColor = "var(--line)"; e.target.style.boxShadow = "none"; }} />
         </div>
-        <div><label style={labelStyle}>Username</label>
-          <input value={form.username} onChange={e => set("username", e.target.value)} placeholder="Admin display name" style={inputStyle}
+        <div><label style={labelStyle}>Password</label>
+          <input type="password" value={form.password} onChange={e => set("password", e.target.value)} placeholder="Your password" style={inputStyle}
             onFocus={e => { e.target.style.borderColor = "var(--accent)"; e.target.style.boxShadow = "0 0 0 3px var(--line)"; }}
             onBlur={e => { e.target.style.borderColor = "var(--line)"; e.target.style.boxShadow = "none"; }} />
         </div>

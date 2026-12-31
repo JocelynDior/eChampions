@@ -75,7 +75,7 @@ export function MaintenanceProvider({ children }) {
     await set(ref(db, `${PATHS.globalSettings}/pageShutdowns`), null);
   }, []);
 
-  // A single page is blocked for visitors only; anyone with the admin key (including
+  // A single page is blocked for visitors only; any admin (including
   // admins in manager view) still gets through so they can switch it back on.
   const isPageShutDown = useCallback((pathname) => {
     if (adminUnlocked) return false;
@@ -84,7 +84,7 @@ export function MaintenanceProvider({ children }) {
   }, [adminUnlocked, pageShutdowns]);
 
   // Visitors are locked out only while maintenance is on AND they haven't
-  // bypassed it with the admin key.
+  // signed in as admin.
   const lockActive = maintenance && !adminUnlocked;
 
   return (

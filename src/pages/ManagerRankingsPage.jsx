@@ -2,7 +2,6 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import { db, PATHS } from "../firebase";
 import { ref, onValue, get, set, push, update, remove } from "firebase/database";
 import { useAdmin } from "../context/AdminContext";
-import { verifyAdminKey } from "../utils/adminKey";
 import { uploadToImgBB } from "../utils/imgUpload";
 import Navbar from "../components/Navbar";
 import { getRankedManagers, computeStats, loadAllResults, buildStints, buildBlockedWindows, calcPerformanceScore, totalScore } from "../utils/managerRankings";
@@ -269,7 +268,8 @@ export default function ManagerRankingsPage() {
   const [search, setSearch]       = useState("");
   const [menuOpen, setMenuOpen]   = useState(false);
   const [toast, setToast]         = useState("");
-  const [isAdmin, setIsAdmin]     = useState(false);
+  const { isAdmin } = useAdmin();
+  const setIsAdmin = () => {};
 
   // popup
   const [popupUid, setPopupUid]   = useState(null);
@@ -425,14 +425,8 @@ export default function ManagerRankingsPage() {
 
   /* ── admin login ── */
   function handleAdminLogin() {
-    if (verifyAdminKey(adminKeyInput)) {
-      setIsAdmin(true);
-      localStorage.setItem("careerAdminMode", "true");
-      showToast("Admin mode activated");
-      setModal(null);
-    } else {
-      showToast("Incorrect key");
-    }
+    showToast("Use Admin Mode in the main menu");
+    setModal(null);
   }
 
   /* ─── RENDER ─────────────────────────────────────────────────────────── */

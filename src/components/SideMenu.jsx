@@ -1,15 +1,37 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAdmin } from "../context/AdminContext";
+import ShutDownModal from "../modals/ShutDownModal";
+import { useMaintenance } from "../context/MaintenanceContext";
 import LeagueGrid from "./LeagueGrid";
 
 export default function SideMenu({ onClose }) {
   const { manager, logoutManager, isAdmin, adminUnlocked, managerView, setManagerView, logoutAdmin } = useAdmin();
   const [grid, setGrid] = useState(false);
+  const [shut, setShut] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const { maintenance, setMaintenance, pageShutdowns, setPageShutdown, clearAllPageShutdowns } = useMaintenance();
+  async function run(task) {
+    setBusy(true);
+    try { await task(); } catch (e) { alert(e.message); }
+    setBusy(false);
+  }
   const navigate = useNavigate();
   const go = path => { onClose(); navigate(path); };
 
   if (grid) return <LeagueGrid onClose={onClose} />;
+  if (shut) return (
+    <ShutDownModal
+      active
+      maintenance={maintenance}
+      busy={busy}
+      pageShutdowns={pageShutdowns}
+      onToggleFull={() => run(() => setMaintenance(!maintenance))}
+      onTogglePage={(key, down) => run(() => setPageShutdown(key, down))}
+      onClearPages={() => run(clearAllPageShutdowns)}
+      onClose={() => setShut(false)}
+    />
+  );
 
   const name = isAdmin ? "Admin" : manager?.username;
 
@@ -25,7 +47,7 @@ export default function SideMenu({ onClose }) {
             <small>{isAdmin ? "Administrator" : manager ? "Manager" : "Create your manager account"}</small>
           </span>
         </button>
-        {isAdmin && <button className="row" disabled>Shut Down (Phase 10)</button>}
+        {isAdmin && <button className="row" onClick={() => setShut(true)}>Shut Down</button>}
         {adminUnlocked && <button className="row" onClick={() => setManagerView(!managerView)}>{managerView ? "View as Admin" : "View as Manager"}</button>}
         <button className="row" onClick={() => setGrid(true)}>View League</button>
         <button className="row" onClick={() => go(isAdmin ? "/admin-calendar" : "/calendar")}>Calendar</button>

@@ -1,0 +1,267 @@
+{
+  "rules": {
+    ".read": true,
+    ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+    "admins": {
+      ".write": false
+    },
+    "career_accounts": {
+      "$uid": {
+        ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && auth.uid === $uid && newData.exists() && newData.child('role').val() === 'manager' && newData.child('team').val() === data.child('team').val())"
+      }
+    },
+    "career_posts": {
+      "$post": {
+        ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+      }
+    },
+    "career_north": {
+      "seasons": {
+        "$season": {
+          "results": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "pending_results": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "table": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "top_scorers": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "top_assistants": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          }
+        }
+      }
+    },
+    "career_south": {
+      "seasons": {
+        "$season": {
+          "results": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "pending_results": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "table": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "top_scorers": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "top_assistants": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          }
+        }
+      }
+    },
+    "career_east": {
+      "seasons": {
+        "$season": {
+          "results": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "pending_results": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "table": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "top_scorers": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "top_assistants": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          }
+        }
+      }
+    },
+    "career_west": {
+      "seasons": {
+        "$season": {
+          "results": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "pending_results": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "table": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "top_scorers": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "top_assistants": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          }
+        }
+      }
+    },
+    "career_worldcup": {
+      "seasons": {
+        "$season": {
+          "results": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "pending_results": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "table": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "top_scorers": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "top_assistants": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          }
+        }
+      }
+    },
+    "career_champions": {
+      "seasons": {
+        "$season": {
+          "results": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "pending_results": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "table": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "top_scorers": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "top_assistants": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          }
+        }
+      }
+    },
+    "career_finalissima": {
+      "seasons": {
+        "$season": {
+          "results": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "pending_results": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "table": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "top_scorers": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "top_assistants": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          }
+        }
+      }
+    },
+    "career_uefasupercup": {
+      "seasons": {
+        "$season": {
+          "results": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "pending_results": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "table": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "top_scorers": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          },
+          "top_assistants": {
+            "$id": {
+              ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (auth != null && newData.exists())"
+            }
+          }
+        }
+      }
+    }
+  }
+}
