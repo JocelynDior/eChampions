@@ -23,6 +23,7 @@ import CalendarPage from "./pages/CalendarPage";
 import AdminCalendarPage from "./pages/AdminCalendarPage";
 import ManagerRankingsPage from "./pages/ManagerRankingsPage";
 import EAwardsPage from "./pages/EAwardsPage";
+import RulesAndTutorialsPage from "./pages/RulesAndTutorialsPage";
 import SettingsPage from "./pages/SettingsPage";
 import ManagerProfilePage from "./pages/ManagerProfilePage";
 import AdminProfilePage from "./pages/AdminProfilePage";
@@ -66,6 +67,7 @@ function AppInner() {
           <Route path="/create-account" element={<CreateAccountPage />} />
           <Route path="/manager-rankings" element={<ManagerRankingsPage />} />
           <Route path="/eawards" element={<EAwardsPage />} />
+          <Route path="/rules-tutorials" element={<RulesAndTutorialsPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/manager-profile" element={<ManagerProfilePage />} />
           <Route path="/admin-profile" element={<AdminProfilePage />} />

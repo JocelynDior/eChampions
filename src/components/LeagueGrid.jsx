@@ -37,7 +37,6 @@ export default function LeagueGrid({ onClose }) {
           return (
             <button key={faces[0].id} className="slot" style={pos} aria-label={current.name}
               onClick={e => { e.stopPropagation(); open(current.path); }}>
-              <span className="badge">⇄</span>
               <span className={flipped ? "card flipped" : "card"}>
                 <Face face={faces[0]} />
                 <Face face={faces[1]} back />

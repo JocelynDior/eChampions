@@ -127,7 +127,7 @@ function ManagerRegister({ onSwitch }) {
 }
 
 function ManagerLogin({ onSwitch }) {
-  const { loginManager } = useAdmin();
+  const { loginManager, adminUnlocked } = useAdmin();
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -172,9 +172,11 @@ function ManagerLogin({ onSwitch }) {
         <div style={{ textAlign: "center", color: "var(--text)", fontSize: "0.90rem" }}>
           No account yet?{" "}<span onClick={() => onSwitch("register")} style={{ color: "var(--accent)", cursor: "pointer", fontWeight: 600 }}>Create Account</span>
         </div>
-        <div style={{ textAlign: "center", marginTop: "3px" }}>
-          <span onClick={() => onSwitch("admin")} style={{ color: "var(--text)", fontSize: "0.81rem", cursor: "pointer" }}>Admin? Click here</span>
-        </div>
+        {adminUnlocked && (
+          <div style={{ textAlign: "center", marginTop: "3px" }}>
+            <span onClick={() => onSwitch("admin")} style={{ color: "var(--text)", fontSize: "0.81rem", cursor: "pointer" }}>Admin? Click here</span>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -192,13 +194,14 @@ function AdminLogin() {
 
 export default function CreateAccountPage() {
   const [view, setView] = useState("register");
+  const { adminUnlocked } = useAdmin();
 
   return (
     <div style={{ minHeight: "100dvh", background: "transparent", fontFamily: "'Inter', sans-serif" }}>
       <Navbar />
       <div style={{ width: "100%", padding: "16px 12px 110px", boxSizing: "border-box", maxWidth: "1400px", margin: "0 auto" }}>
         <TabBar
-          tabs={[{ id: "register", label: "Register" }, { id: "login", label: "Sign In" }, { id: "admin", label: "Admin" }]}
+          tabs={[{ id: "register", label: "Register" }, { id: "login", label: "Sign In" }, ...(adminUnlocked ? [{ id: "admin", label: "Admin" }] : [])]}
           activeTab={view}
           onTabChange={setView}
         />
@@ -207,7 +210,7 @@ export default function CreateAccountPage() {
         <div style={{ background: "var(--card)", backdropFilter: "blur(24px)", border: "1px solid var(--line)", borderRadius: "22px", padding: "22px 16px", boxShadow: "0 8px 48px rgba(0,0,0,0.4), inset 0 1px 0 var(--card)" }}>
           {view === "register" && <ManagerRegister onSwitch={setView} />}
           {view === "login" && <ManagerLogin onSwitch={setView} />}
-          {view === "admin" && <AdminLogin />}
+          {view === "admin" && adminUnlocked && <AdminLogin />}
         </div>
       </div>
       <style>{`@keyframes fadeSlideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }`}</style>

@@ -4,7 +4,6 @@ import { db } from "../firebase";
 import { getTeamIcon } from "../utils/teamIcons";
 import { onCached } from "../utils/cache";
 
-const COLOURS = { W: "#22c55e", L: "#ef4444", D: "#6b7280" };
 const HEADS = ["P", "W", "D", "L", "GS", "GC", "GD", "Pts"];
 const cols = "16px minmax(0,1fr) repeat(8, 22px)";
 const row = { display: "grid", gridTemplateColumns: cols, alignItems: "center", columnGap: 2, padding: "8px 2px", borderBottom: "1px solid var(--line)", textAlign: "center", fontSize: "0.7rem" };
@@ -14,20 +13,7 @@ const stats = t => {
   return [t.p ?? t.played ?? 0, t.w ?? t.won ?? 0, t.d ?? t.drawn ?? 0, t.l ?? t.lost ?? 0, gs, gc, t.gd ?? gs - gc, t.pts ?? t.points ?? 0];
 };
 
-function formOf(results, name) {
-  return results
-    .filter(r => r.homeTeam === name || r.awayTeam === name)
-    .sort((a, b) => (a.submittedAt || 0) - (b.submittedAt || 0))
-    .slice(-5)
-    .map(r => {
-      if (r.forfeitType === "no_contest") return "L";
-      const home = r.homeTeam === name;
-      const diff = (home ? r.homeScore - r.awayScore : r.awayScore - r.homeScore) || 0;
-      return diff > 0 ? "W" : diff < 0 ? "L" : "D";
-    });
-}
-
-export default function LeagueTable({ league, teams = [], results = [], onEdit, onDelete }) {
+export default function LeagueTable({ league, teams = [], onEdit, onDelete }) {
   const [links, setLinks] = useState({});
   const [zones, setZones] = useState([]);
   const [lines, setLines] = useState([]);
@@ -58,7 +44,6 @@ export default function LeagueTable({ league, teams = [], results = [], onEdit, 
         const rank = i + 1;
         const zone = zones.find(z => rank >= z.from && rank <= z.to);
         const icon = getTeamIcon(team.name) || (links[team.name] && getTeamIcon(links[team.name]));
-        const form = formOf(results, team.name);
         return (
           <div key={team.key || i}>
             <div style={{ ...row, boxShadow: zone ? `inset 3px 0 ${zone.color}` : "none" }}>
@@ -67,13 +52,6 @@ export default function LeagueTable({ league, teams = [], results = [], onEdit, 
                 {icon && <img src={icon} alt="" style={{ width: 22, height: 22, objectFit: "contain", flex: "none" }} />}
                 <span style={{ minWidth: 0 }}>
                   <span style={{ display: "block", fontWeight: 700, overflowWrap: "anywhere" }}>{team.name}</span>
-                  <span style={{ display: "flex", gap: 2, marginTop: 2 }}>
-                    {[0, 1, 2, 3, 4].map(n => (
-                      <span key={n} style={{ width: 11, height: 11, borderRadius: "50%", background: COLOURS[form[n]] || COLOURS.D, color: "#fff", fontSize: 7, fontWeight: 900, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                        {form[n] === "W" || form[n] === "L" ? form[n] : "–"}
-                      </span>
-                    ))}
-                  </span>
                 </span>
               </span>
               {stats(team).map((v, n) => <span key={n} style={{ fontWeight: n === 7 ? 800 : 400 }}>{v}</span>)}

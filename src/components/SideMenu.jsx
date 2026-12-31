@@ -55,6 +55,7 @@ export default function SideMenu({ onClose }) {
         <button className="row" onClick={() => go(isAdmin ? "/admin-calendar" : "/calendar")}>Calendar</button>
         <button className="row" onClick={() => go("/manager-rankings")}>Rankings</button>
         <button className="row" onClick={() => go("/eawards")}>eAwards</button>
+        <button className="row" onClick={() => go("/rules-tutorials")}>Rules &amp; Tutorials</button>
         {manager && <button className="row" onClick={() => { logoutManager(); onClose(); }}>Sign Out</button>}
         {adminUnlocked
           ? <button className="row" onClick={() => { logoutAdmin(); onClose(); }}>Exit Admin Mode</button>
