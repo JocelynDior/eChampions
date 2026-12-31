@@ -23,7 +23,11 @@ export default function LeagueHeadlineSlideshow({ league }) {
     return () => clearTimeout(t);
   }, [idx, headlines.length]);
 
-  if (!headlines.length) return null;
+  if (!headlines.length) return (
+    <div style={{ width: "100%", aspectRatio: "16/7", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--card)", borderBottom: "1px solid var(--line)", fontSize: "var(--fs-sm)", opacity: 0.7 }}>
+      No headline image yet
+    </div>
+  );
 
   const current = headlines[idx];
 

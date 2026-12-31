@@ -8,17 +8,17 @@ import { getRankedManagers, computeStats, loadAllResults, buildStints, buildBloc
 
 /* ─── THEME ─────────────────────────────────────────────────────────────── */
 const T = {
-  bg:        "#080808",
-  bg2:       "#0d0d1a",
-  bg3:       "#131326",
-  bg4:       "#1a1a33",
+  bg:        "var(--bg)",
+  bg2:       "var(--card)",
+  bg3:       "var(--bg)",
+  bg4:       "var(--line)",
   pink:      "var(--accent)",
-  pinkDark:  "#cc0e78",
+  pinkDark:  "var(--accent)",
   pinkDim:   "var(--line)",
-  navy:      "#000033",
-  border:    "var(--card)",
+  navy:      "var(--card)",
+  border:    "var(--line)",
   borderPink:"var(--line)",
-  text:      "#ffffff",
+  text:      "var(--text)",
   muted:     "var(--text)",
   dim:       "var(--text)",
   radius:    "16px",
@@ -253,7 +253,6 @@ function Modal({ title, onClose, footer, children, wide }) {
 
 /* ─── MAIN COMPONENT ────────────────────────────────────────────────────── */
 export default function ManagerRankingsPage() {
-  const { isAdmin: ctxAdmin } = useAdmin();
 
   // data
   const [accounts, setAccounts]   = useState({});
@@ -268,8 +267,7 @@ export default function ManagerRankingsPage() {
   const [search, setSearch]       = useState("");
   const [menuOpen, setMenuOpen]   = useState(false);
   const [toast, setToast]         = useState("");
-  const { isAdmin } = useAdmin();
-  const setIsAdmin = () => {};
+  const { isAdmin, loginAdmin, logoutAdmin } = useAdmin();
 
   // popup
   const [popupUid, setPopupUid]   = useState(null);
@@ -295,11 +293,6 @@ export default function ManagerRankingsPage() {
   }
 
   /* ── restore admin session ── */
-  useEffect(() => {
-    const unlocked = localStorage.getItem("careerAdminMode") === "true";
-    const mgrView  = localStorage.getItem("careerManagerView") === "true";
-    setIsAdmin((unlocked && !mgrView) || !!ctxAdmin);
-  }, [ctxAdmin]);
 
   /* ── load accounts ── */
   useEffect(() => {
@@ -425,16 +418,16 @@ export default function ManagerRankingsPage() {
 
   /* ── admin login ── */
   function handleAdminLogin() {
-    showToast("Use Admin Mode in the main menu");
-    setModal(null);
+    if (loginAdmin(adminKeyInput)) { showToast("Admin mode activated"); setAdminKeyInput(""); setModal(null); }
+    else showToast("Incorrect code");
   }
 
   /* ─── RENDER ─────────────────────────────────────────────────────────── */
   return (
     <>
       <style>{css}</style>
+      <Navbar />
       <div className="rmr-wrap">
-        <Navbar title="Rankings" />
         <Toast msg={toast} />
 
         {/* SIDE MENU */}
@@ -449,7 +442,7 @@ export default function ManagerRankingsPage() {
                   <div className="rmr-menu-item pink-item" onClick={() => { setMenuOpen(false); setModal({ type: "adminLogin" }); }}>🔑 Admin Mode</div>
                 )}
                 {isAdmin && (
-                  <div className="rmr-menu-item pink-item" onClick={() => { setIsAdmin(false); localStorage.removeItem("careerAdminMode"); setMenuOpen(false); showToast("Admin mode off"); }}>✅ Admin Active — Logout</div>
+                  <div className="rmr-menu-item pink-item" onClick={() => { logoutAdmin(); setMenuOpen(false); showToast("Admin mode off"); }}>✅ Admin Active — Logout</div>
                 )}
               </div>
             </div>
@@ -847,8 +840,8 @@ function ModalRouter({ modal, managers, isAdmin, onClose, showToast, onAdminLogi
       </>
     }>
       <div style={{ marginBottom: 16 }}>
-        <label className="rmr-label">Admin Key</label>
-        <input className="rmr-input" type="password" value={adminKeyInput} onChange={e => setAdminKeyInput(e.target.value)} placeholder="Enter admin key" onKeyDown={e => e.key === "Enter" && onAdminLogin()} />
+        <label className="rmr-label">Admin Code</label>
+        <input className="rmr-input" type="password" value={adminKeyInput} onChange={e => setAdminKeyInput(e.target.value)} placeholder="Enter admin code" onKeyDown={e => e.key === "Enter" && onAdminLogin()} />
       </div>
     </Modal>
   );

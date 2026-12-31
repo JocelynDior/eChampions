@@ -1,3 +1,4 @@
+import "./viewport"; // measures the real screen first, so the first paint is already the right size
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";

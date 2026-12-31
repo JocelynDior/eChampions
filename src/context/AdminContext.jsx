@@ -4,10 +4,12 @@ import { createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthState
 import { ref, onValue, get, set, update } from "firebase/database";
 import { LOCAL_TEAM_ICONS } from "../utils/teamIcons";
 
+import { verifyAdminKey } from "../utils/adminKey";
+
 const AdminContext = createContext();
 
 export function AdminProvider({ children }) {
-  // adminUnlocked = the admin key has been verified on this browser.
+  // adminUnlocked = the admin code has been entered on this browser (no account needed).
   // managerView   = admin chose to "View as Manager" (uses their manager account).
   // isAdmin       = what the rest of the site checks: true only while in admin view,
   //                 so every manager feature behaves exactly as a manager would see it.
@@ -27,9 +29,8 @@ export function AdminProvider({ children }) {
 
   // Firebase Auth keeps the manager signed in; the profile is cached for instant display.
   useEffect(() => onAuthStateChanged(auth, async user => {
-    if (!user) { saveManager(null); logoutAdmin(); setManagerLoading(false); return; }
+    if (!user) { saveManager(null); setManagerLoading(false); return; }
     try {
-      if (!(await get(ref(db, `admins/${user.uid}`))).val()) logoutAdmin();
       const data = (await get(ref(db, `${PATHS.accounts}/${user.uid}`))).val();
       if (data) saveManager({ uid: user.uid, ...data });
     } catch (e) { console.error(e); }
@@ -85,16 +86,13 @@ export function AdminProvider({ children }) {
   };
   const failure = e => ({ success: false, error: messages[e.code] || e.message });
 
-  // Admins are Firebase users whose uid is listed under admins/ in the database.
-  async function loginAdmin(email, password) {
-    const result = await loginManager({ email, password, adminOnly: true });
-    if (result.success) {
-      setAdminUnlocked(true);
-      setManagerViewOn(false);
-      localStorage.setItem("careerAdminMode", "true");
-      localStorage.removeItem("careerManagerView");
-    }
-    return result;
+  function loginAdmin(code) {
+    if (!verifyAdminKey(code)) return false;
+    setAdminUnlocked(true);
+    setManagerViewOn(false);
+    localStorage.setItem("careerAdminMode", "true");
+    localStorage.removeItem("careerManagerView");
+    return true;
   }
 
   function logoutAdmin() {
@@ -125,19 +123,17 @@ export function AdminProvider({ children }) {
     } catch (e) { return failure(e); }
   }
 
-  async function loginManager({ email, password, adminOnly }) {
+  async function loginManager({ email, password }) {
     try {
       const { user } = await withTimeout(signInWithEmailAndPassword(auth, email, password));
       const data = (await withTimeout(get(ref(db, `${PATHS.accounts}/${user.uid}`)))).val();
       if (!data) { await signOut(auth); return { success: false, error: "No manager profile for this account." }; }
-      if (adminOnly && !(await get(ref(db, `admins/${user.uid}`))).val()) return { success: false, error: "This account is not an admin." };
       saveManager({ uid: user.uid, ...data });
       return { success: true };
     } catch (e) { return failure(e); }
   }
 
   function logoutManager() {
-    logoutAdmin();
     saveManager(null);
     signOut(auth);
   }

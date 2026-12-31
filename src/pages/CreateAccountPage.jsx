@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import AdminCodeForm from "../components/AdminCodeForm";
+import Navbar from "../components/Navbar";
 import TabBar from "../components/TabBar";
 import { useAdmin } from "../context/AdminContext";
 
@@ -85,8 +87,8 @@ function ManagerRegister({ onSwitch }) {
   return (
     <div style={{ animation: "fadeSlideIn 0.35s ease" }}>
       <div style={{ textAlign: "center", marginBottom: "32px" }}>
-        <div style={{ fontSize: "4.05rem", marginBottom: "11px" }}>⚽</div>
-        <h1 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "2.88rem", letterSpacing: "3px", color: "var(--accent)", margin: "0 0 6px" }}>Create Manager Account</h1>
+        <div style={{ fontSize: "2.2rem", marginBottom: "6px" }}>⚽</div>
+        <h1 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "var(--fs-xl)", letterSpacing: "1px", color: "var(--accent)", margin: "0 0 6px" }}>Create Manager Account</h1>
         <p style={{ color: "var(--text)", fontSize: "0.95rem" }}>Join eChampions as a manager</p>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
@@ -146,8 +148,8 @@ function ManagerLogin({ onSwitch }) {
   return (
     <div style={{ animation: "fadeSlideIn 0.35s ease" }}>
       <div style={{ textAlign: "center", marginBottom: "32px" }}>
-        <div style={{ fontSize: "4.05rem", marginBottom: "11px" }}>🔑</div>
-        <h1 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "2.88rem", letterSpacing: "3px", color: "var(--accent)", margin: "0 0 6px" }}>Manager Sign In</h1>
+        <div style={{ fontSize: "2.2rem", marginBottom: "6px" }}>🔑</div>
+        <h1 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "var(--fs-xl)", letterSpacing: "1px", color: "var(--accent)", margin: "0 0 6px" }}>Manager Sign In</h1>
         <p style={{ color: "var(--text)", fontSize: "0.95rem" }}>Welcome back, manager</p>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
@@ -178,55 +180,12 @@ function ManagerLogin({ onSwitch }) {
   );
 }
 
-function AdminLogin({ onSwitch }) {
-  const { loginAdmin } = useAdmin();
-  const [form, setForm] = useState({ email: "", password: "" });
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+function AdminLogin() {
   const navigate = useNavigate();
-
-  function set(field, val) { setForm(f => ({ ...f, [field]: val })); }
-
-  async function handleSubmit() {
-    setError("");
-    if (!form.email.trim() || !form.password) return setError("Email and password are required.");
-    setLoading(true);
-    const result = await loginAdmin(form.email.trim(), form.password);
-    setLoading(false);
-    if (result.success) navigate("/admin-profile");
-    else setError(result.error);
-  }
-
   return (
     <div style={{ animation: "fadeSlideIn 0.35s ease" }}>
-      <div style={{ textAlign: "center", marginBottom: "32px" }}>
-        <div style={{ fontSize: "4.05rem", marginBottom: "11px" }}>🛡️</div>
-        <h1 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "2.88rem", letterSpacing: "3px", color: "var(--accent)", margin: "0 0 6px" }}>Admin Access</h1>
-        <p style={{ color: "var(--text)", fontSize: "0.95rem" }}>Restricted — admin credentials required</p>
-      </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-        <div><label style={labelStyle}>Email</label>
-          <input type="email" value={form.email} onChange={e => set("email", e.target.value)} placeholder="admin@email.com" style={inputStyle}
-            onFocus={e => { e.target.style.borderColor = "var(--accent)"; e.target.style.boxShadow = "0 0 0 3px var(--line)"; }}
-            onBlur={e => { e.target.style.borderColor = "var(--line)"; e.target.style.boxShadow = "none"; }} />
-        </div>
-        <div><label style={labelStyle}>Password</label>
-          <input type="password" value={form.password} onChange={e => set("password", e.target.value)} placeholder="Your password" style={inputStyle}
-            onFocus={e => { e.target.style.borderColor = "var(--accent)"; e.target.style.boxShadow = "0 0 0 3px var(--line)"; }}
-            onBlur={e => { e.target.style.borderColor = "var(--line)"; e.target.style.boxShadow = "none"; }} />
-        </div>
-        {error && <div style={{ background: "rgba(255,80,80,0.12)", border: "1px solid rgba(255,80,80,0.35)", borderRadius: "11px", padding: "11px 14px", color: "#ff6b6b", fontSize: "0.90rem", textAlign: "center", animation: "fadeSlideIn 0.2s ease" }}>{error}</div>}
-        <button onClick={handleSubmit} disabled={loading} style={{ ...primaryBtn, opacity: loading ? 0.7 : 1 }}
-          onMouseOver={e => { if (!loading) e.currentTarget.style.transform = "translateY(-2px)"; }}
-          onMouseOut={e => e.currentTarget.style.transform = "translateY(0)"}>
-          {loading ? "Verifying…" : "Enter Admin Mode"}
-        </button>
-        <button onClick={() => onSwitch("login")} style={ghostBtn}
-          onMouseOver={e => e.currentTarget.style.background = "var(--line)"}
-          onMouseOut={e => e.currentTarget.style.background = "transparent"}>
-          ← Back to Manager Login
-        </button>
-      </div>
+      <h1 style={{ textAlign: "center", fontSize: "1.3rem", marginBottom: 16 }}>Admin Mode</h1>
+      <AdminCodeForm onDone={() => navigate("/admin-profile")} />
     </div>
   );
 }
@@ -236,8 +195,8 @@ export default function CreateAccountPage() {
 
   return (
     <div style={{ minHeight: "100dvh", background: "transparent", fontFamily: "'Inter', sans-serif" }}>
-      <header style={{ background: "var(--accent)", color: "var(--on-accent)", padding: 16, fontWeight: 800, fontSize: "0.80rem" }}><a href={import.meta.env.BASE_URL} style={{ color: "inherit", textDecoration: "none" }}>eChampions</a></header>
-      <div style={{ width: "100%", padding: "32px 19px 64px", boxSizing: "border-box", maxWidth: "1400px", margin: "0 auto" }}>
+      <Navbar />
+      <div style={{ width: "100%", padding: "16px 12px 110px", boxSizing: "border-box", maxWidth: "1400px", margin: "0 auto" }}>
         <TabBar
           tabs={[{ id: "register", label: "Register" }, { id: "login", label: "Sign In" }, { id: "admin", label: "Admin" }]}
           activeTab={view}
@@ -245,10 +204,10 @@ export default function CreateAccountPage() {
         />
 
         {/* Card */}
-        <div style={{ background: "var(--card)", backdropFilter: "blur(24px)", border: "1px solid var(--line)", borderRadius: "22px", padding: "38px 32px", boxShadow: "0 8px 48px rgba(0,0,0,0.4), inset 0 1px 0 var(--card)" }}>
+        <div style={{ background: "var(--card)", backdropFilter: "blur(24px)", border: "1px solid var(--line)", borderRadius: "22px", padding: "22px 16px", boxShadow: "0 8px 48px rgba(0,0,0,0.4), inset 0 1px 0 var(--card)" }}>
           {view === "register" && <ManagerRegister onSwitch={setView} />}
           {view === "login" && <ManagerLogin onSwitch={setView} />}
-          {view === "admin" && <AdminLogin onSwitch={setView} />}
+          {view === "admin" && <AdminLogin />}
         </div>
       </div>
       <style>{`@keyframes fadeSlideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }`}</style>

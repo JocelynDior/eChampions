@@ -4,12 +4,14 @@ import { useAdmin } from "../context/AdminContext";
 import ShutDownModal from "../modals/ShutDownModal";
 import { useMaintenance } from "../context/MaintenanceContext";
 import LeagueGrid from "./LeagueGrid";
+import AdminCodeForm from "./AdminCodeForm";
 
 export default function SideMenu({ onClose }) {
   const { manager, logoutManager, isAdmin, adminUnlocked, managerView, setManagerView, logoutAdmin } = useAdmin();
   const [grid, setGrid] = useState(false);
   const [shut, setShut] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [askCode, setAskCode] = useState(false);
   const { maintenance, setMaintenance, pageShutdowns, setPageShutdown, clearAllPageShutdowns } = useMaintenance();
   async function run(task) {
     setBusy(true);
@@ -48,7 +50,7 @@ export default function SideMenu({ onClose }) {
           </span>
         </button>
         {isAdmin && <button className="row" onClick={() => setShut(true)}>Shut Down</button>}
-        {adminUnlocked && <button className="row" onClick={() => setManagerView(!managerView)}>{managerView ? "View as Admin" : "View as Manager"}</button>}
+        {adminUnlocked && <button className="row" onClick={() => { const toManager = !managerView; setManagerView(toManager); if (!(toManager && !manager)) onClose(); }}>{managerView ? "View as Admin" : "View as Manager"}</button>}
         <button className="row" onClick={() => setGrid(true)}>View League</button>
         <button className="row" onClick={() => go(isAdmin ? "/admin-calendar" : "/calendar")}>Calendar</button>
         <button className="row" onClick={() => go("/manager-rankings")}>Rankings</button>
@@ -56,7 +58,8 @@ export default function SideMenu({ onClose }) {
         {manager && <button className="row" onClick={() => { logoutManager(); onClose(); }}>Sign Out</button>}
         {adminUnlocked
           ? <button className="row" onClick={() => { logoutAdmin(); onClose(); }}>Exit Admin Mode</button>
-          : <button className="row" onClick={() => go("/create-account")}>Admin Mode</button>}
+          : <button className="row" onClick={() => setAskCode(v => !v)}>Admin Mode</button>}
+        {askCode && !adminUnlocked && <AdminCodeForm onDone={onClose} />}
       </div>
     </div>
   );

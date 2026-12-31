@@ -62,10 +62,10 @@ function FlipDigit({ value, label }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
       <div style={{
-        width: 52, height: 64,
-        background: "linear-gradient(180deg, rgba(20,0,40,0.95) 50%, rgba(10,0,20,0.95) 50%)",
+        width: "clamp(26px, 8.4vw, 44px)", height: "clamp(34px, 10.5vw, 54px)",
+        background: "var(--card)",
         border: "1.5px solid var(--line)",
-        borderRadius: 10,
+        borderRadius: 8,
         display: "flex", alignItems: "center", justifyContent: "center",
         position: "relative", overflow: "hidden",
         boxShadow: "0 4px 16px var(--line)",
@@ -78,7 +78,7 @@ function FlipDigit({ value, label }) {
         }} />
         <span style={{
           fontFamily: "'Bebas Neue', sans-serif",
-          fontSize: "2rem",
+          fontSize: "clamp(1.1rem, 5vw, 1.6rem)",
           color: "var(--accent)",
           letterSpacing: 1,
           transform: flipping ? "rotateX(90deg)" : "rotateX(0deg)",
@@ -89,7 +89,7 @@ function FlipDigit({ value, label }) {
           {value}
         </span>
       </div>
-      <span style={{ color: "var(--text)", fontSize: "0.6rem", fontWeight: 700, letterSpacing: 2, textTransform: "uppercase" }}>
+      <span style={{ color: "var(--text)", fontSize: "0.6rem", fontWeight: 700, letterSpacing: 1, textTransform: "uppercase" }}>
         {label}
       </span>
     </div>
@@ -110,16 +110,17 @@ function CountdownCard({ title, startMs, durationMs, accent }) {
   return (
     <div style={{
       flex: 1,
+      minWidth: 0,
       background: "var(--card)",
       backdropFilter: "blur(16px)",
       WebkitBackdropFilter: "blur(16px)",
       border: `1px solid ${urgencyColor}33`,
-      borderRadius: 24,
-      padding: "20px 16px",
+      borderRadius: 16,
+      padding: "10px 6px",
       display: "flex",
       flexDirection: "column",
       alignItems: "center",
-      gap: 14,
+      gap: 8,
       position: "relative",
       overflow: "hidden",
     }}>
@@ -127,16 +128,16 @@ function CountdownCard({ title, startMs, durationMs, accent }) {
       <div style={{ position: "absolute", top: -40, left: "50%", transform: "translateX(-50%)", width: 120, height: 120, borderRadius: "50%", background: `${urgencyColor}15`, filter: "blur(30px)", pointerEvents: "none" }} />
 
       {/* Title */}
-      <div style={{ color: urgencyColor, fontFamily: "'Bebas Neue', sans-serif", fontSize: "1rem", letterSpacing: 2, textAlign: "center", zIndex: 1 }}>
+      <div style={{ color: urgencyColor, fontFamily: "'Bebas Neue', sans-serif", fontSize: "0.72rem", fontWeight: 700, letterSpacing: 0.5, textAlign: "center", minHeight: "2.6em", zIndex: 1 }}>
         {title}
       </div>
 
       {/* Flip digits */}
-      <div style={{ display: "flex", alignItems: "center", gap: 6, zIndex: 1 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 2, zIndex: 1 }}>
         <FlipDigit value={h} label="HRS" />
-        <span style={{ color: urgencyColor, fontFamily: "'Bebas Neue', sans-serif", fontSize: "2rem", marginBottom: 16, opacity: 0.7 }}>:</span>
+        <span style={{ color: urgencyColor, fontFamily: "'Bebas Neue', sans-serif", fontSize: "1.1rem", marginBottom: 14, opacity: 0.7 }}>:</span>
         <FlipDigit value={m} label="MIN" />
-        <span style={{ color: urgencyColor, fontFamily: "'Bebas Neue', sans-serif", fontSize: "2rem", marginBottom: 16, opacity: 0.7 }}>:</span>
+        <span style={{ color: urgencyColor, fontFamily: "'Bebas Neue', sans-serif", fontSize: "1.1rem", marginBottom: 14, opacity: 0.7 }}>:</span>
         <FlipDigit value={s} label="SEC" />
       </div>
 
@@ -154,7 +155,7 @@ export default function MatchdayCountdowns() {
   const DURATION_48H = 48 * 60 * 60 * 1000;
 
   return (
-    <div style={{ padding: "0 20px 20px", display: "flex", gap: 12 }}>
+    <div style={{ padding: "0 0 14px", display: "flex", gap: 8 }}>
       {/* Previous Matchday — started yesterday, no reset, just runs out */}
       <CountdownCard
         title="⏮ Previous Matchday Deadline"

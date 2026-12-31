@@ -6,52 +6,11 @@ export default function LeagueTableHeader({
   onMenuOpen, // callback for 3-dot menu
 }) {
   return (
-    <div style={{
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "space-between",
-      background: "var(--card)",
-      backdropFilter: "blur(12px)",
-      WebkitBackdropFilter: "blur(12px)",
-      border: "1px solid var(--line)",
-      borderRadius: "20px",
-      padding: "14px 20px",
-      marginBottom: 16,
-      gap: 12,
-    }}>
-      {/* Title */}
-      <span style={{
-        fontFamily: "'Bebas Neue', sans-serif",
-        fontSize: "3rem",
-        letterSpacing: 3,
-        color: "var(--accent)",
-        whiteSpace: "nowrap",
-        flexShrink: 0,
-      }}>
-        {title}
-      </span>
-
-      {/* 3-dot menu */}
+    <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10, margin: "0 0 10px", position: "relative", minHeight: 28 }}>
+      <span style={{ fontSize: "var(--fs-sm)", fontWeight: 800, letterSpacing: 2, textTransform: "uppercase" }}>{title}</span>
       {onMenuOpen && (
-        <button
-          onClick={onMenuOpen}
-          style={{
-            background: "var(--card)",
-            border: "1px solid var(--line)",
-            borderRadius: "50%",
-            width: 36, height: 36,
-            color: "var(--text)",
-            cursor: "pointer",
-            display: "flex", alignItems: "center", justifyContent: "center",
-            fontSize: "1.1rem",
-            flexShrink: 0,
-            transition: "all 0.2s",
-          }}
-          onMouseOver={e => e.currentTarget.style.background = "var(--line)"}
-          onMouseOut={e => e.currentTarget.style.background = "var(--card)"}
-        >
-          ⋯
-        </button>
+        <button onClick={onMenuOpen} aria-label="League admin"
+          style={{ position: "absolute", right: 0, width: 32, height: 32, borderRadius: "50%", background: "var(--card)", border: "1px solid var(--line)", color: "var(--text)", cursor: "pointer" }}>⋯</button>
       )}
     </div>
   );
@@ -70,8 +29,8 @@ export function SeasonBar({ currentSeason, seasons, onPrev, onNext, onAdd, onRen
           style={{
             background: idx <= 0 ? "var(--line)" : "var(--accent)",
             border: "none", color: "var(--text)",
-            width: 72, height: 72, borderRadius: "50%",
-            fontSize: "1.43rem", cursor: idx <= 0 ? "not-allowed" : "pointer",
+            width: 40, height: 40, borderRadius: "50%",
+            fontSize: "1.2rem", cursor: idx <= 0 ? "not-allowed" : "pointer",
             opacity: idx <= 0 ? 0.3 : 1,
             display: "flex", alignItems: "center", justifyContent: "center",
             transition: "all 0.2s", flexShrink: 0,
@@ -80,15 +39,15 @@ export function SeasonBar({ currentSeason, seasons, onPrev, onNext, onAdd, onRen
 
         <span style={{
           fontFamily: "'Bebas Neue', sans-serif",
-          fontSize: "1.32rem",
+          fontSize: "1.1rem",
           letterSpacing: 2,
           color: "var(--text)",
           background: "var(--line)",
           border: "1px solid var(--line)",
-          padding: "12px 36px",
+          padding: "8px 20px",
           borderRadius: 30,
           whiteSpace: "nowrap",
-          minWidth: 220,
+          minWidth: 150,
           textAlign: "center",
         }}>
           Season {currentSeason}
@@ -101,8 +60,8 @@ export function SeasonBar({ currentSeason, seasons, onPrev, onNext, onAdd, onRen
             background: idx >= seasons.length - 1 ? "var(--line)" : "var(--line)",
             border: "1px solid var(--line)",
             color: "var(--text)",
-            width: 72, height: 72, borderRadius: "50%",
-            fontSize: "1.43rem", cursor: idx >= seasons.length - 1 ? "not-allowed" : "pointer",
+            width: 40, height: 40, borderRadius: "50%",
+            fontSize: "1.2rem", cursor: idx >= seasons.length - 1 ? "not-allowed" : "pointer",
             opacity: idx >= seasons.length - 1 ? 0.3 : 1,
             display: "flex", alignItems: "center", justifyContent: "center",
             transition: "all 0.2s", flexShrink: 0,

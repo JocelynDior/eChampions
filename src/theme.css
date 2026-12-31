@@ -11,6 +11,19 @@
   --loss: #ef4444;
   --draw: #6b7280;
   color-scheme: light;
+
+  /* Fluid type and spacing that follow the screen width */
+  --fs-sm: clamp(0.80rem, 0.77rem + 0.15vw, 0.90rem);
+  --fs-md: clamp(0.95rem, 0.92rem + 0.20vw, 1.05rem);
+  --fs-lg: clamp(1.05rem, 1.00rem + 0.35vw, 1.25rem);
+  --fs-xl: clamp(1.25rem, 1.10rem + 0.70vw, 1.60rem);
+  --page-gutter: clamp(0.75rem, 4vw, 2rem);
+
+  /* Replaced with measured values by viewport.js */
+  --app-height: 100vh;
+  --app-width: 100vw;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -33,7 +46,13 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+html { font-size: clamp(15px, 0.35vw + 14px, 18px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { max-width: 100%; overflow-x: clip; }
+img, video, svg { max-width: 100%; }
+input, select, textarea, button { font-family: inherit; }
+
 body {
+  min-height: var(--app-height);
   background: var(--bg);
   color: var(--text);
   font-family: system-ui, sans-serif;

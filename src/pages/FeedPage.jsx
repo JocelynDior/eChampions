@@ -8,6 +8,7 @@ import Modal from "../components/Modal";
 import BackgroundVideo from "../components/BackgroundVideo";
 import HeadlineSlideshow from "../components/HeadlineSlideshow";
 import CountdownSlideshow from "../components/CountdownSlideshow";
+import TeamIconModal from "../modals/TeamIconModal";
 import { uploadToImgBB } from "../utils/imgUpload";
 
 const HEADLINE_CACHE_KEY = "careerHeadlineImages";
@@ -54,6 +55,7 @@ export default function FeedPage() {
   const [headlineModalOpen, setHeadlineModalOpen] = useState(false);
   const [countdownModalOpen, setCountdownModalOpen] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [iconModalOpen, setIconModalOpen] = useState(false);
   const [headlines, setHeadlines] = useState([]);
   const [countdowns, setCountdowns] = useState([]);
   const [headlinesLoaded, setHeadlinesLoaded] = useState(false);
@@ -180,6 +182,7 @@ export default function FeedPage() {
             <button onClick={() => setVideoModalOpen(true)} style={btnStyle()}>Background Video</button>
             <button onClick={() => setHeadlineModalOpen(true)} style={btnStyle()}>Headlines</button>
             <button onClick={() => setCountdownModalOpen(true)} style={btnStyle()}>Countdowns</button>
+            <button onClick={() => setIconModalOpen(true)} style={btnStyle()}>Team Icons</button>
           </div>
         )}
 
@@ -187,6 +190,9 @@ export default function FeedPage() {
       </div>
 
       {/* ── Modals ── */}
+      <Modal active={iconModalOpen} onClose={() => setIconModalOpen(false)}>
+        <TeamIconModal onClose={() => setIconModalOpen(false)} />
+      </Modal>
       <Modal active={videoModalOpen} onClose={() => setVideoModalOpen(false)}>
         <h3 style={{ color: "var(--accent)", fontFamily: "'Bebas Neue', sans-serif", fontSize: "1.8rem", marginBottom: "8px" }}>Background Video</h3>
         <input value={videoInput} onChange={e => setVideoInput(e.target.value)} placeholder="Paste video URL" style={inputStyle} />

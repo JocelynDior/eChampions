@@ -35,34 +35,32 @@ function SingleCountdown({ countdown }) {
   ];
 
   return (
-    <div style={{ textAlign: "center", padding: "16px 16px" }}>
+    <div style={{ textAlign: "center", padding: "12px" }}>
       {/* Circles */}
       <div style={{
         display: "flex", justifyContent: "center",
-        gap: "12px", padding: "0 8px", marginBottom: "22px"
+        gap: "10px", marginBottom: "10px"
       }}>
         {units.map(({ label, val }) => (
           <div key={label} style={{
             display: "flex", flexDirection: "column",
-            alignItems: "center", gap: "8px"
+            alignItems: "center", gap: "4px"
           }}>
             <div style={{
-              width: "36vw", height: "36vw",
-              maxWidth: "136px", maxHeight: "136px",
-              minWidth: "96px", minHeight: "96px",
+              width: "clamp(56px, 18vw, 88px)", height: "clamp(56px, 18vw, 88px)",
               borderRadius: "50%", background: "var(--accent)",
               boxShadow: "0 0 24px var(--line)",
               display: "flex", alignItems: "center", justifyContent: "center"
             }}>
               <span style={{
-                color: "#000033", fontFamily: "'Bebas Neue', sans-serif",
-                fontSize: "clamp(1.8rem, 8vw, 3.2rem)",
+                color: "var(--on-accent)", fontFamily: "'Bebas Neue', sans-serif",
+                fontSize: "clamp(1.4rem, 6vw, 2rem)",
                 fontWeight: 900, lineHeight: 1
               }}>{val}</span>
             </div>
             <span style={{
               color: "var(--text)",
-              fontSize: "clamp(0.9rem, 3vw, 1.1rem)",
+              fontSize: "0.75rem",
               fontWeight: 700, letterSpacing: "2px"
             }}>{label}</span>
           </div>
@@ -72,7 +70,7 @@ function SingleCountdown({ countdown }) {
       {/* Title below circles — 2x bigger */}
       <div style={{
         color: "var(--accent)", fontFamily: "'Bebas Neue', sans-serif",
-        fontSize: "2.4rem", letterSpacing: "3px",
+        fontSize: "var(--fs-xl)", letterSpacing: "2px",
         textShadow: "0 0 20px var(--line)"
       }}>{countdown.name}</div>
     </div>
