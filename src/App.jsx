@@ -16,6 +16,10 @@ import NorthPage from "./pages/NorthPage";
 import SouthPage from "./pages/SouthPage";
 import EastPage from "./pages/EastPage";
 import WestPage from "./pages/WestPage";
+import WorldCupPage from "./pages/WorldCupPage";
+import ChampionsLeaguePage from "./pages/ChampionsLeaguePage";
+import FinalissimaPage from "./pages/FinalissimaPage";
+import UefaSuperCupPage from "./pages/UefaSuperCupPage";
 import CreateAccountPage from "./pages/CreateAccountPage";
 
 // Temporary page until each route gets its real one in later phases.
@@ -29,10 +33,6 @@ function Placeholder({ title }) {
 }
 
 const PAGES = {
-  "/world-cup": "World Cup",
-  "/champions-league": "Champions League",
-  "/finalissima": "FIFA Finalissima",
-  "/uefa-super-cup": "UEFA Super Cup",
   "/manager-profile": "Profile",
   "/admin-profile": "Admin Profile",
   "/calendar": "Calendar",
@@ -71,6 +71,10 @@ function AppInner() {
           <Route path="/south-conference" element={<SouthPage />} />
           <Route path="/east-conference" element={<EastPage />} />
           <Route path="/west-conference" element={<WestPage />} />
+          <Route path="/world-cup" element={<WorldCupPage />} />
+          <Route path="/champions-league" element={<ChampionsLeaguePage />} />
+          <Route path="/finalissima" element={<FinalissimaPage />} />
+          <Route path="/uefa-super-cup" element={<UefaSuperCupPage />} />
           <Route path="/create-account" element={<CreateAccountPage />} />
           {Object.entries(PAGES).map(([path, title]) => (
             <Route key={path} path={path} element={<Placeholder title={title} />} />

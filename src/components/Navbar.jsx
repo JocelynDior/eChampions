@@ -6,6 +6,7 @@ import ResultsHistoryModal from "../modals/ResultsHistoryModal";
 import PendingFixturesModal from "../modals/PendingFixturesModal";
 import AddTeamModal from "../modals/AddTeamModal";
 import LeagueAdminSettingsModal from "../modals/LeagueAdminSettingsModal";
+import UefaLeagueAdminSettingsModal from "../modals/UefaLeagueAdminSettingsModal";
 import SideMenu from "./SideMenu";
 
 const LEAGUE_PAGES = /-conference$|^\/world-cup$|^\/champions-league$|^\/finalissima$|^\/uefa-super-cup$/;
@@ -52,7 +53,9 @@ export default function Navbar({ leagueMenuProps } = {}) {
         <AddTeamModal {...leagueMenuProps} onClose={() => setOpen(null)} />
       </Modal>
       <Modal active={open === "League Settings"} onClose={() => setOpen(null)}>
-        <LeagueAdminSettingsModal {...leagueMenuProps} onClose={() => setOpen(null)} />
+        {["worldcup", "champions"].includes(leagueMenuProps?.league)
+          ? <UefaLeagueAdminSettingsModal {...leagueMenuProps} onClose={() => setOpen(null)} />
+          : <LeagueAdminSettingsModal {...leagueMenuProps} onClose={() => setOpen(null)} />}
       </Modal>
     </>
   );
