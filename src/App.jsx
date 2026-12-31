@@ -12,6 +12,10 @@ import MaintenanceScreen from "./components/MaintenanceScreen";
 import Navbar from "./components/Navbar";
 import BottomNavBar from "./components/BottomNavBar";
 import FeedPage from "./pages/FeedPage";
+import NorthPage from "./pages/NorthPage";
+import SouthPage from "./pages/SouthPage";
+import EastPage from "./pages/EastPage";
+import WestPage from "./pages/WestPage";
 import CreateAccountPage from "./pages/CreateAccountPage";
 
 // Temporary page until each route gets its real one in later phases.
@@ -25,10 +29,6 @@ function Placeholder({ title }) {
 }
 
 const PAGES = {
-  "/north-conference": "North Conference",
-  "/south-conference": "South Conference",
-  "/east-conference": "East Conference",
-  "/west-conference": "West Conference",
   "/world-cup": "World Cup",
   "/champions-league": "Champions League",
   "/finalissima": "FIFA Finalissima",
@@ -67,6 +67,10 @@ function AppInner() {
       {isPageShutDown(pathname) ? <MaintenanceScreen variant="page" /> : (
         <Routes>
           <Route path="/" element={<FeedPage />} />
+          <Route path="/north-conference" element={<NorthPage />} />
+          <Route path="/south-conference" element={<SouthPage />} />
+          <Route path="/east-conference" element={<EastPage />} />
+          <Route path="/west-conference" element={<WestPage />} />
           <Route path="/create-account" element={<CreateAccountPage />} />
           {Object.entries(PAGES).map(([path, title]) => (
             <Route key={path} path={path} element={<Placeholder title={title} />} />
