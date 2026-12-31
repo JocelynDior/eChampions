@@ -1,5 +1,5 @@
-import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
-import { AdminProvider, useAdmin } from "./context/AdminContext";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { AdminProvider } from "./context/AdminContext";
 import { MaintenanceProvider, useMaintenance } from "./context/MaintenanceContext";
 import { MusicProvider } from "./context/MusicContext";
 import { ToastProvider } from "./context/ToastContext";
@@ -9,24 +9,16 @@ import SoundEffects from "./components/SoundEffects";
 import AutoRefresher from "./components/AutoRefresher";
 import ManagerViewBadge from "./components/ManagerViewBadge";
 import MaintenanceScreen from "./components/MaintenanceScreen";
+import Navbar from "./components/Navbar";
+import BottomNavBar from "./components/BottomNavBar";
 import CreateAccountPage from "./pages/CreateAccountPage";
 
 // Temporary page until each route gets its real one in later phases.
 function Placeholder({ title }) {
-  const { manager, logoutManager, adminUnlocked, logoutAdmin } = useAdmin();
   return (
-    <div style={{ minHeight: "100dvh" }}>
-      <header style={{ background: "var(--accent)", color: "var(--on-accent)", padding: 16, fontWeight: 800, fontSize: "1.3rem" }}>eChampions</header>
-      <main style={{ padding: 24, display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
-        <h2>{title}</h2>
-        {manager ? (
-          <>
-            <div>Signed in as {manager.username}</div>
-            <button onClick={logoutManager}>Sign Out</button>
-          </>
-        ) : <Link to="/create-account" style={{ color: "var(--text)" }}>Sign In / Register</Link>}
-        {adminUnlocked && <button onClick={logoutAdmin}>Exit Admin Mode</button>}
-      </main>
+    <div className="has-bottom">
+      <Navbar />
+      <h2 style={{ textAlign: "center" }}>{title}</h2>
     </div>
   );
 }
@@ -80,6 +72,7 @@ function AppInner() {
           ))}
         </Routes>
       )}
+      <BottomNavBar />
     </>
   );
 }
