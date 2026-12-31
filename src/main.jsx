@@ -4,6 +4,9 @@ import App from "./App";
 import "./theme.css";
 import "./shell.css";
 
+const savedTheme = localStorage.getItem("echampionsTheme");
+if (savedTheme && savedTheme !== "system") document.documentElement.dataset.theme = savedTheme;
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <App />

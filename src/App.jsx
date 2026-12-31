@@ -9,7 +9,6 @@ import SoundEffects from "./components/SoundEffects";
 import AutoRefresher from "./components/AutoRefresher";
 import ManagerViewBadge from "./components/ManagerViewBadge";
 import MaintenanceScreen from "./components/MaintenanceScreen";
-import Navbar from "./components/Navbar";
 import BottomNavBar from "./components/BottomNavBar";
 import FeedPage from "./pages/FeedPage";
 import NorthPage from "./pages/NorthPage";
@@ -22,25 +21,12 @@ import FinalissimaPage from "./pages/FinalissimaPage";
 import UefaSuperCupPage from "./pages/UefaSuperCupPage";
 import CalendarPage from "./pages/CalendarPage";
 import AdminCalendarPage from "./pages/AdminCalendarPage";
+import ManagerRankingsPage from "./pages/ManagerRankingsPage";
+import EAwardsPage from "./pages/EAwardsPage";
+import SettingsPage from "./pages/SettingsPage";
+import ManagerProfilePage from "./pages/ManagerProfilePage";
+import AdminProfilePage from "./pages/AdminProfilePage";
 import CreateAccountPage from "./pages/CreateAccountPage";
-
-// Temporary page until each route gets its real one in later phases.
-function Placeholder({ title }) {
-  return (
-    <div className="has-bottom">
-      <Navbar />
-      <h2 style={{ textAlign: "center" }}>{title}</h2>
-    </div>
-  );
-}
-
-const PAGES = {
-  "/manager-profile": "Profile",
-  "/admin-profile": "Admin Profile",
-  "/manager-rankings": "Rankings",
-  "/eawards": "eAwards",
-  "/settings": "Settings",
-};
 
 function AppInner() {
   const { lockActive, ready, isPageShutDown } = useMaintenance();
@@ -78,9 +64,11 @@ function AppInner() {
           <Route path="/calendar" element={<CalendarPage />} />
           <Route path="/admin-calendar" element={<AdminCalendarPage />} />
           <Route path="/create-account" element={<CreateAccountPage />} />
-          {Object.entries(PAGES).map(([path, title]) => (
-            <Route key={path} path={path} element={<Placeholder title={title} />} />
-          ))}
+          <Route path="/manager-rankings" element={<ManagerRankingsPage />} />
+          <Route path="/eawards" element={<EAwardsPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/manager-profile" element={<ManagerProfilePage />} />
+          <Route path="/admin-profile" element={<AdminProfilePage />} />
         </Routes>
       )}
       <BottomNavBar />
