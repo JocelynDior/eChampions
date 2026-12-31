@@ -83,7 +83,7 @@ export default function App() {
         <AdminProvider>
           <MaintenanceProvider>
             <MusicProvider>
-              <BrowserRouter>
+              <BrowserRouter basename={import.meta.env.BASE_URL}>
                 <AppInner />
               </BrowserRouter>
             </MusicProvider>

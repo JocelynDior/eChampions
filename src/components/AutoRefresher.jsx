@@ -39,7 +39,7 @@ export default function AutoRefresher() {
     // its asset hashes to what this tab currently has loaded.
     const versionTimer = setInterval(async () => {
       try {
-        const res = await fetch("/index.html", { cache: "no-store" });
+        const res = await fetch(`${import.meta.env.BASE_URL}index.html`, { cache: "no-store" });
         if (!res.ok) return;
         const html = await res.text();
         const latest = extractAssetSignature(html);

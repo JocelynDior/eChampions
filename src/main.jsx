@@ -17,7 +17,7 @@ createRoot(document.getElementById("root")).render(
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => {
     try {
-      const reg = await navigator.serviceWorker.register("/service-worker.js");
+      const reg = await navigator.serviceWorker.register(`${import.meta.env.BASE_URL}service-worker.js`);
       reg.update().catch(() => {});
     } catch (err) {
       console.log("Service Worker registration failed:", err);

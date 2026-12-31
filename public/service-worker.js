@@ -1,9 +1,9 @@
-const CACHE_NAME = 'echampions-v1';
+const CACHE_NAME = 'echampions-v2';
 
 const STATIC_ASSETS = [
-  '/manifest.json',
-  '/icon-192.png',
-  '/icon-512.png',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png',
 ];
 
 // ── Install: pre-cache statics + measure update size ──────────────────────
@@ -116,10 +116,10 @@ self.addEventListener('push', (event) => {
   const title = data.title || 'eChampions';
   const options = {
     body: data.body || '',
-    icon: '/icon-192.png',
-    badge: '/icon-192.png',
+    icon: './icon-192.png',
+    badge: './icon-192.png',
     tag: data.tag || undefined,
-    data: { url: data.url || '/' },
+    data: { url: data.url || './' },
   };
   event.waitUntil(self.registration.showNotification(title, options));
 });
@@ -127,7 +127,7 @@ self.addEventListener('push', (event) => {
 // ── Web Push: tapping the notification opens (or focuses) the site ────────
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const target = new URL((event.notification.data && event.notification.data.url) || '/', self.location.origin).href;
+  const target = new URL((event.notification.data && event.notification.data.url) || './', self.registration.scope).href;
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
       for (const client of clientList) {
@@ -202,7 +202,7 @@ self.addEventListener('fetch', (event) => {
       })
       .catch(() =>
         caches.match(event.request).then((cached) =>
-          cached || caches.match('/index.html')
+          cached || caches.match('./index.html')
         )
       )
   );

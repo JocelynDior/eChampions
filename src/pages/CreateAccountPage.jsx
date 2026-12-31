@@ -236,7 +236,7 @@ export default function CreateAccountPage() {
 
   return (
     <div style={{ minHeight: "100dvh", background: "transparent", fontFamily: "'Inter', sans-serif" }}>
-      <header style={{ background: "var(--accent)", color: "var(--on-accent)", padding: 16, fontWeight: 800, fontSize: "0.80rem" }}><a href="/" style={{ color: "inherit", textDecoration: "none" }}>eChampions</a></header>
+      <header style={{ background: "var(--accent)", color: "var(--on-accent)", padding: 16, fontWeight: 800, fontSize: "0.80rem" }}><a href={import.meta.env.BASE_URL} style={{ color: "inherit", textDecoration: "none" }}>eChampions</a></header>
       <div style={{ width: "100%", padding: "32px 19px 64px", boxSizing: "border-box", maxWidth: "1400px", margin: "0 auto" }}>
         <TabBar
           tabs={[{ id: "register", label: "Register" }, { id: "login", label: "Sign In" }, { id: "admin", label: "Admin" }]}
