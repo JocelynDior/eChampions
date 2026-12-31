@@ -1,4 +1,5 @@
 import { initializeApp } from "firebase/app";
+import { getAuth } from "firebase/auth";
 import { getDatabase, ref, set, get, push, update, remove } from "firebase/database";
 
 const firebaseConfig = {
@@ -13,6 +14,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 export const db = getDatabase(app);
+export const auth = getAuth(app);
 
 export const PATHS = {
   posts: "career_posts",
@@ -33,10 +35,6 @@ export const PATHS = {
   topScorers: (league, season) => `career_${league}/seasons/season_${season}/top_scorers`,
   topAssistants: (league, season) => `career_${league}/seasons/season_${season}/top_assistants`,
   managerHistory: (league, season) => `career_${league}/seasons/season_${season}/manager_history`,
-  // Club management
-  clubObjectives: (teamName) => `career_team_management/${teamName}/objectives`,
-  clubInfo: (teamName) => `career_team_management/${teamName}/info`,
-  clubFans: (teamName) => `career_team_management/${teamName}/fans`,
   teamHistory: (uid) => `career_accounts/${uid}/teamHistory`,
 };
 
