@@ -31,7 +31,7 @@ function ScoreDisplay({ r }) {
   const isForfeit = r.forfeitType && r.forfeitType !== "none" && !isNoContest;
   if (isNoContest) return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-      <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "1.54rem", color: "#ffaaaa", letterSpacing: 4, background: "rgba(0,0,0,0.6)", padding: "14px 32px", borderRadius: 60, border: "2px solid rgba(255,170,170,0.5)" }}>F — F</div>
+      <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "1.2rem", whiteSpace: "nowrap", color: "#ffaaaa", letterSpacing: 4, background: "rgba(0,0,0,0.6)", padding: "7px 10px", borderRadius: 60, border: "2px solid rgba(255,170,170,0.5)" }}>F — F</div>
       <span style={{ color: "rgba(255,170,170,0.7)", fontSize: "0.78rem", fontWeight: 700, letterSpacing: 1, textTransform: "uppercase" }}>No Contest</span>
     </div>
   );
@@ -49,7 +49,7 @@ function ScoreDisplay({ r }) {
     );
   }
   return (
-    <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "2.09rem", color: "var(--text)", letterSpacing: 6, background: "rgba(0,0,0,0.3)", padding: "14px 40px", borderRadius: 60, border: "2px solid var(--text)" }}>
+    <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "1.6rem", whiteSpace: "nowrap", color: "var(--text)", letterSpacing: 1, background: "rgba(0,0,0,0.3)", padding: "7px 10px", borderRadius: 60, border: "2px solid var(--text)" }}>
       {r.homeScore} — {r.awayScore}
     </div>
   );
@@ -292,15 +292,15 @@ export default function ResultsList({ league, season, onEdit, onDelete }) {
             >
               <div style={{ position: "absolute", top: 12, right: 16, color: "var(--text)", fontSize: "0.7rem", letterSpacing: 1, zIndex: 2 }}>TAP FOR DETAILS</div>
 
-              <div style={{ padding: "36px 40px" }}>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24 }}>
-                  <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 14, textAlign: "center" }}>
+              <div style={{ padding: "32px 10px 14px" }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
+                  <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 8, textAlign: "center" }}>
                     <TeamBadge teamName={r.homeTeam} iconUrl={iconFor(r.homeTeam)} size={40} />
-                    <span style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "2rem", color: "var(--text)", letterSpacing: 1, lineHeight: 1.1 }}>{r.homeTeam}</span>
+                    <span style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "0.92rem", color: "var(--text)", letterSpacing: 0, lineHeight: 1.15, maxWidth: "100%", overflowWrap: "break-word" }}>{r.homeTeam}</span>
                     {!isNoContest && homeScorers.length > 0 && (
                       <div style={{ display: "flex", flexWrap: "wrap", gap: 6, justifyContent: "center" }}>
                         {homeScorers.map((s, i) => (
-                          <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "rgba(0,0,0,0.5)", border: "1px solid var(--line)", padding: "4px 14px", borderRadius: 40, fontSize: "0.85rem", color: "#ddd" }}>
+                          <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: 4, background: "rgba(0,0,0,0.5)", border: "1px solid var(--line)", padding: "3px 8px", borderRadius: 40, fontSize: "0.7rem", color: "#ddd" }}>
                             ⚽ {s.player}{s.goals > 1 ? ` (${s.goals})` : ""}
                           </span>
                         ))}
@@ -308,18 +308,18 @@ export default function ResultsList({ league, season, onEdit, onDelete }) {
                     )}
                   </div>
 
-                  <div style={{ flexShrink: 0, textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: 8, minWidth: 180 }}>
+                  <div style={{ flexShrink: 0, textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
                     <ScoreDisplay r={r} />
                     {r.aggregate && <span style={{ color: "var(--text)", fontSize: "0.9rem" }}>Agg: {r.aggregate}</span>}
                   </div>
 
-                  <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 14, textAlign: "center" }}>
+                  <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 8, textAlign: "center" }}>
                     <TeamBadge teamName={r.awayTeam} iconUrl={iconFor(r.awayTeam)} size={40} />
-                    <span style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "2rem", color: "var(--text)", letterSpacing: 1, lineHeight: 1.1 }}>{r.awayTeam}</span>
+                    <span style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "0.92rem", color: "var(--text)", letterSpacing: 0, lineHeight: 1.15, maxWidth: "100%", overflowWrap: "break-word" }}>{r.awayTeam}</span>
                     {!isNoContest && awayScorers.length > 0 && (
                       <div style={{ display: "flex", flexWrap: "wrap", gap: 6, justifyContent: "center" }}>
                         {awayScorers.map((s, i) => (
-                          <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "rgba(0,0,0,0.5)", border: "1px solid var(--line)", padding: "4px 14px", borderRadius: 40, fontSize: "0.85rem", color: "#ddd" }}>
+                          <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: 4, background: "rgba(0,0,0,0.5)", border: "1px solid var(--line)", padding: "3px 8px", borderRadius: 40, fontSize: "0.7rem", color: "#ddd" }}>
                             ⚽ {s.player}{s.goals > 1 ? ` (${s.goals})` : ""}
                           </span>
                         ))}
