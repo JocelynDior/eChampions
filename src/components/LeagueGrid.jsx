@@ -5,11 +5,12 @@ import { SUPER_CUPS } from "../utils/superCupConfig";
 const league = (id, name, path) => ({ id, name, path, img: `/images/leagues/${id}.png` });
 const cupFace = id => ({ id, name: SUPER_CUPS[id].name, path: SUPER_CUPS[id].path, img: SUPER_CUPS[id].gridIcon });
 
+// Compass order: North (top), East (right), South (bottom), West (left).
 const SLOTS = [
-  { pos: { left: 108, top: 0 }, faces: [league("worldcup", "World Cup", "/world-cup"), cupFace("finalissima")] },
-  { pos: { left: 0, top: 138 }, faces: [league("north", "North Conference", "/north-conference"), league("south", "South Conference", "/south-conference")] },
-  { pos: { left: 216, top: 138 }, faces: [league("east", "East Conference", "/east-conference"), league("west", "West Conference", "/west-conference")] },
-  { pos: { left: 108, top: 276 }, faces: [league("champions", "Champions League", "/champions-league"), cupFace("uefasupercup")] },
+  { pos: { left: 108, top: 0 }, faces: [league("north", "North Conference", "/north-conference"), league("worldcup", "World Cup", "/world-cup")] },
+  { pos: { left: 216, top: 138 }, faces: [league("east", "East Conference", "/east-conference"), cupFace("uefasupercup")] },
+  { pos: { left: 108, top: 276 }, faces: [league("south", "South Conference", "/south-conference"), league("champions", "Champions League", "/champions-league")] },
+  { pos: { left: 0, top: 138 }, faces: [league("west", "West Conference", "/west-conference"), cupFace("finalissima")] },
 ];
 
 // The name shows until you add the icon file.
