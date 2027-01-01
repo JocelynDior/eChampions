@@ -33,15 +33,15 @@ export default function LeagueHeadlineSlideshow({ league }) {
 
   return (
     <div style={{ width: "100%", position: "relative", overflow: "hidden", marginBottom: "0" }}>
-      <div style={{ width: "100%", aspectRatio: "16/6", position: "relative", transition: "all 0.5s ease" }}>
+      <div style={{ width: "100%", position: "relative" }}>
         <img
           src={current.imageUrl}
           alt={current.caption || ""}
-          style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "opacity 0.5s ease" }}
+          style={{ width: "100%", height: "auto", display: "block" }}
           key={current.id}
         />
-        {/* Gradient overlay */}
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%)" }} />
+        {/* Gradient overlay, only behind a caption */}
+        {current.caption && <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%)" }} />}
         {current.caption && (
           <div style={{ position: "absolute", bottom: "20px", left: "24px", right: "24px" }}>
             <p style={{ color: "#fff", fontFamily: "'Bebas Neue', sans-serif", fontSize: "1.6rem", letterSpacing: "2px", margin: 0, textShadow: "0 2px 12px rgba(0,0,0,0.8)" }}>{current.caption}</p>
