@@ -5,8 +5,8 @@ import { getTeamIcon } from "../utils/teamIcons";
 import { onCached } from "../utils/cache";
 
 const HEADS = ["P", "W", "D", "L", "GS", "GC", "GD", "Pts"];
-const cols = "16px minmax(0,1fr) repeat(8, 22px)";
-const row = { display: "grid", gridTemplateColumns: cols, alignItems: "center", columnGap: 2, padding: "8px 2px", borderBottom: "1px solid var(--line)", textAlign: "center", fontSize: "0.7rem" };
+const cols = "16px minmax(0,1fr) repeat(8, 19px)";
+const row = { display: "grid", gridTemplateColumns: cols, alignItems: "center", columnGap: 1, padding: "5px 1px", borderBottom: "1px solid var(--line)", textAlign: "center", fontSize: "0.7rem" };
 
 const stats = t => {
   const gs = t.gs ?? t.goalsFor ?? 0, gc = t.gc ?? t.goalsAgainst ?? 0;
@@ -49,7 +49,7 @@ export default function LeagueTable({ league, teams = [], onEdit, onDelete }) {
             <div style={{ ...row, boxShadow: zone ? `inset 3px 0 ${zone.color}` : "none" }}>
               <span>{rank}</span>
               <span style={{ display: "flex", alignItems: "center", gap: 4, textAlign: "left", minWidth: 0 }}>
-                {icon && <img src={icon} alt="" style={{ width: 22, height: 22, objectFit: "contain", flex: "none" }} />}
+                {icon && <img src={icon} alt="" style={{ width: 44, height: 44, objectFit: "contain", flex: "none" }} />}
                 <span style={{ minWidth: 0 }}>
                   <span style={{ display: "block", fontWeight: 700, overflowWrap: "anywhere" }}>{team.name}</span>
                 </span>

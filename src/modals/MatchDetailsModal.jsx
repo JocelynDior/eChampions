@@ -3,7 +3,7 @@ import { db, PATHS } from "../firebase";
 import { ref, onValue } from "firebase/database";
 import { useAdmin } from "../context/AdminContext";
 
-function TeamCircle({ name, iconUrl, size = 180 }) {
+function TeamCircle({ name, iconUrl, size = 80 }) {
   if (iconUrl) {
     return (
       <img
@@ -136,7 +136,7 @@ export default function MatchDetailsModal({ fixture, onClose }) {
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, marginBottom: 36 }}>
         {/* Home */}
         <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
-          <TeamCircle name={homeTeam} iconUrl={homeIcon} size={160} />
+          <TeamCircle name={homeTeam} iconUrl={homeIcon} size={80} />
           <span style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "1.32rem", color: "var(--text)", letterSpacing: 1, textAlign: "center", lineHeight: 1.1 }}>{homeTeam}</span>
         </div>
 
@@ -165,7 +165,7 @@ export default function MatchDetailsModal({ fixture, onClose }) {
 
         {/* Away */}
         <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
-          <TeamCircle name={awayTeam} iconUrl={awayIcon} size={160} />
+          <TeamCircle name={awayTeam} iconUrl={awayIcon} size={80} />
           <span style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "1.32rem", color: "var(--text)", letterSpacing: 1, textAlign: "center", lineHeight: 1.1 }}>{awayTeam}</span>
         </div>
       </div>

@@ -29,7 +29,7 @@ const inputStyle = {
 
 const BATCH = 5;
 
-function TeamBadge({ teamName, iconUrl, size = 80 }) {
+function TeamBadge({ teamName, iconUrl, size = 40 }) {
   if (iconUrl) {
     return <img src={iconUrl} alt={teamName} style={{ width: size, height: size, objectFit: "contain" }} onError={e => { e.target.style.display = "none"; }} />;
   }
@@ -403,14 +403,14 @@ export default function FixturesList({ tournamentName, banner = null }) {
               {hasTeams ? (
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20 }}>
                   <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 12, textAlign: "center" }}>
-                    <TeamBadge teamName={fix.home} iconUrl={resolveIcon(fix.home)} size={80} />
+                    <TeamBadge teamName={fix.home} iconUrl={resolveIcon(fix.home)} size={40} />
                     <span style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "0.88rem", color: "var(--text)", letterSpacing: 1, lineHeight: 1.1 }}>{fix.home}</span>
                   </div>
                   <div style={{ flexShrink: 0 }}>
                     <span style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "2rem", color: "var(--text)", letterSpacing: 6 }}>VS</span>
                   </div>
                   <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 12, textAlign: "center" }}>
-                    <TeamBadge teamName={fix.away} iconUrl={resolveIcon(fix.away)} size={80} />
+                    <TeamBadge teamName={fix.away} iconUrl={resolveIcon(fix.away)} size={40} />
                     <span style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "0.88rem", color: "var(--text)", letterSpacing: 1, lineHeight: 1.1 }}>{fix.away}</span>
                   </div>
                 </div>

@@ -21,7 +21,7 @@ const GLASS = {
 
 const BATCH = 5;
 
-function TeamBadge({ teamName, iconUrl, size = 100 }) {
+function TeamBadge({ teamName, iconUrl, size = 40 }) {
   if (iconUrl) return <img src={iconUrl} alt={teamName} style={{ width: size, height: size, objectFit: "contain" }} onError={e => { e.target.style.display = "none"; }} />;
   const initials = (teamName || "?").split(" ").map(w => w[0]).join("").slice(0, 3).toUpperCase();
   return (
@@ -315,7 +315,7 @@ export default function UefaResultsList({ league, season, onEdit, onDelete }) {
               <div style={{ padding: "36px 40px" }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24 }}>
                   <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 14, textAlign: "center" }}>
-                    <TeamBadge teamName={r.homeTeam} iconUrl={iconFor(r.homeTeam)} size={100} />
+                    <TeamBadge teamName={r.homeTeam} iconUrl={iconFor(r.homeTeam)} size={40} />
                     <span style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "2rem", color: "var(--text)", letterSpacing: 1, lineHeight: 1.1 }}>{r.homeTeam}</span>
                     {!isNoContest && homeScorers.length > 0 && (
                       <div style={{ display: "flex", flexWrap: "wrap", gap: 6, justifyContent: "center" }}>
@@ -334,7 +334,7 @@ export default function UefaResultsList({ league, season, onEdit, onDelete }) {
                   </div>
 
                   <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 14, textAlign: "center" }}>
-                    <TeamBadge teamName={r.awayTeam} iconUrl={iconFor(r.awayTeam)} size={100} />
+                    <TeamBadge teamName={r.awayTeam} iconUrl={iconFor(r.awayTeam)} size={40} />
                     <span style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "2rem", color: "var(--text)", letterSpacing: 1, lineHeight: 1.1 }}>{r.awayTeam}</span>
                     {!isNoContest && awayScorers.length > 0 && (
                       <div style={{ display: "flex", flexWrap: "wrap", gap: 6, justifyContent: "center" }}>
