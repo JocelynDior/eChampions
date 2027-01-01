@@ -57,6 +57,9 @@ export const LOCAL_TEAM_ICONS = {
   "Croatia": "/images/teams/national/croatia.png",
   "Colombia": "/images/teams/national/colombia.png",
   "Holland": "/images/teams/national/netherlands.png",
+  "Norway": "/images/teams/national/norway.png",
+  "Nigeria": "/images/teams/national/nigeria.png",
+  "Portugal": "/images/teams/national/portugal.png",
 };
 
 // Lookups ignore capitals.
