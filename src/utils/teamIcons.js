@@ -42,6 +42,21 @@ export const LOCAL_TEAM_ICONS = {
   "Galatasaray SK": "/images/teams/west/galatasaray.png",
   "Newcastle United": "/images/teams/west/newcastle-united.png",
   "Newcastle": "/images/teams/west/newcastle-united.png",
+  // National teams
+  "Spain": "/images/teams/national/spain.png",
+  "France": "/images/teams/national/france.png",
+  "Argentina": "/images/teams/national/argentina.png",
+  "Brazil": "/images/teams/national/brazil.png",
+  "Belgium": "/images/teams/national/belgium.png",
+  "Italy": "/images/teams/national/italy.png",
+  "England": "/images/teams/national/england.png",
+  "Germany": "/images/teams/national/germany.png",
+  "Netherlands": "/images/teams/national/netherlands.png",
+  "Senegal": "/images/teams/national/senegal.png",
+  "Morocco": "/images/teams/national/morocco.png",
+  "Croatia": "/images/teams/national/croatia.png",
+  "Colombia": "/images/teams/national/colombia.png",
+  "Holland": "/images/teams/national/netherlands.png",
 };
 
 // Lookups ignore capitals.
